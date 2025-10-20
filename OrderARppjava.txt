@@ -1,0 +1,19 @@
+// OrderApp.java
+import java.util.*;
+class Product { String name; double price; Product(String n,double p){name=n;price=p;} }
+class OrderItem { Product product; int qty; OrderItem(Product p,int q){product=p;qty=q;} double total(){return product.price*qty;} }
+class Order {
+    private List<OrderItem> items = new ArrayList<>();
+    public void add(Product p,int q){ items.add(new OrderItem(p,q)); }
+    public double total(){ double s=0; for(OrderItem i: items) s+=i.total(); return s; }
+    public void print(){ items.forEach(i-> System.out.println(i.product.name + " x"+i.qty + " = "+ i.total())); }
+}
+public class OrderApp {
+    public static void main(String[] args){
+        Product p1 = new Product("Tshirt", 20), p2 = new Product("Cap", 8);
+        Order o = new Order();
+        o.add(p1,2); o.add(p2,3);
+        o.print();
+        System.out.println("Total: $" + o.total());
+    }
+}

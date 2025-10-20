@@ -1,0 +1,28 @@
+// TaskApp.java
+import java.util.*;
+class Task {
+    enum Status { TODO, INPROGRESS, DONE }
+    private String title; private Status status;
+    public Task(String t){ title=t; status=Status.TODO; }
+    public void setStatus(Status s){ status=s; }
+    public Status getStatus(){ return status; }
+    public String toString(){ return title + " ["+status+"]"; }
+}
+class TaskManager {
+    private List<Task> tasks = new ArrayList<>();
+    public void add(Task t){ tasks.add(t); }
+    public List<Task> filter(Task.Status s){
+        List<Task> r = new ArrayList<>();
+        for(Task t: tasks) if(t.getStatus()==s) r.add(t);
+        return r;
+    }
+}
+public class TaskApp {
+    public static void main(String[] args){
+        TaskManager m = new TaskManager();
+        Task t1 = new Task("Learn OOP"); Task t2 = new Task("Buy groceries");
+        t2.setStatus(Task.Status.DONE);
+        m.add(t1); m.add(t2);
+        System.out.println("Done tasks: " + m.filter(Task.Status.DONE));
+    }
+}

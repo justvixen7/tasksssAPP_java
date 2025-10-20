@@ -1,0 +1,18 @@
+// CalculatorApp.java
+interface Operation {
+    double apply(double a, double b);
+    String symbol();
+}
+class Add implements Operation { public double apply(double a,double b){return a+b;} public String symbol(){return "+";} }
+class Mul implements Operation { public double apply(double a,double b){return a*b;} public String symbol(){return "*";} }
+class Calculator {
+    public double compute(Operation op, double a, double b){ return op.apply(a,b); }
+}
+public class CalculatorApp {
+    public static void main(String[] args){
+        Calculator calc = new Calculator();
+        Operation add = new Add(), mul = new Mul();
+        System.out.println("5 + 3 = " + calc.compute(add,5,3));
+        System.out.println("5 * 3 = " + calc.compute(mul,5,3));
+    }
+}

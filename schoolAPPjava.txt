@@ -1,0 +1,22 @@
+// SchoolApp.java
+interface Printable { String info(); }
+class Person {
+    protected String name;
+    public Person(String name){ this.name = name; }
+}
+class Student extends Person implements Printable {
+    private int grade;
+    public Student(String name, int grade){ super(name); this.grade=grade; }
+    public String info(){ return "Student: " + name + ", grade: " + grade; }
+}
+class Teacher extends Person implements Printable {
+    private String subject;
+    public Teacher(String name, String subject){ super(name); this.subject=subject; }
+    public String info(){ return "Teacher: " + name + ", subject: " + subject; }
+}
+public class SchoolApp {
+    public static void main(String[] args){
+        Printable[] people = { new Student("Gulbahor", 10), new Teacher("Bobur", "Math") };
+        for(Printable p: people) System.out.println(p.info());
+    }
+}

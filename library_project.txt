@@ -1,0 +1,29 @@
+// LibraryApp.java
+import java.util.*;
+class Book {
+    private String title, author;
+    public Book(String t, String a){ title=t; author=a; }
+    public String getTitle(){ return title; }
+    public String getAuthor(){ return author; }
+    @Override public String toString(){ return title + " by " + author; }
+}
+class Library {
+    private List<Book> books = new ArrayList<>();
+    public void add(Book b){ books.add(b); }
+    public List<Book> findByAuthor(String author){
+        List<Book> res = new ArrayList<>();
+        for(Book b: books) if(b.getAuthor().equalsIgnoreCase(author)) res.add(b);
+        return res;
+    }
+    public void list(){ books.forEach(System.out::println); }
+}
+public class LibraryApp {
+    public static void main(String[] args){
+        Library lib = new Library();
+        lib.add(new Book("1984","Orwell"));
+        lib.add(new Book("Animal Farm","Orwell"));
+        lib.add(new Book("Clean Code","Martin"));
+        System.out.println("All books:"); lib.list();
+        System.out.println("\nBy Orwell:"); lib.findByAuthor("Orwell").forEach(System.out::println);
+    }
+}
